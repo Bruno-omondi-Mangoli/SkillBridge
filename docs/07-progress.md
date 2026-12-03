@@ -1,30 +1,22 @@
-
-# Progress Log
-
-Updated at the end of every work session.
+# Progress Log (updated at the end of every work session)
 
 ## Team
-
-- Person A (Backend lead): Bruno
-  - GitHub: Bruno-omondi-Mangoli
-- Person B (Frontend lead): Basani
-  - GitHub: Basie98
-- Maintainer: Bruno
+- Person A (Backend lead): NAME, GitHub: USERNAME
+- Person B (Frontend lead): NAME, GitHub: USERNAME
+- Maintainer: NAME
 
 ## Links
-
 - GitHub repo: https://github.com/Bruno-omondi-Mangoli/SkillBridge
-- Neon project: Not created yet
-- Vercel API URL: Not deployed yet
-- Vercel client URL: Not deployed yet
+- Neon project: Not yet recorded
+- Vercel API URL: Not yet deployed
+- Vercel client URL: Not yet deployed
 
 ## Task status
-
 | ID | Task | Status | PR link | Notes |
 |---|---|---|---|---|
-| T0 | Repo foundation | In progress | | Repository created, collaborator invited, local clone and foundation files created |
+| T0 | Repo foundation | Not started | | Completion not verified |
 | T1 | API foundation | Not started | | |
-| T2 | Client foundation | Not started | | |
+| T2 | Client foundation | In progress | | Implementation committed and pushed on feat/client-foundation; awaiting PR |
 | T3 | Auth API | Not started | | |
 | T4 | Auth UI | Not started | | |
 | T5 | Listings API | Not started | | |
@@ -41,28 +33,17 @@ Updated at the end of every work session.
 Status values: Not started, In progress, In review (PR open), Done (merged), Blocked.
 
 ## Current state
-
-- Branches open: None
-- Current branch: main
-- Last merged PR: None
-- Schema version (latest migration name): No schema or migrations created yet
-- Known bugs or errors: None reported
-- Repository has no commits yet.
+- Branches open: feat/client-foundation
+- Last merged PR: Not yet recorded
+- Schema version (latest migration name): Not yet recorded
+- Known bugs or errors: None reported for the client foundation
 
 ## Decisions made
-
-- Repository name: SkillBridge.
-- GitHub repository owner and Maintainer: Bruno.
-- Basani has been invited as a repository collaborator.
-- Frontend: React with Vite.
-- Backend: NestJS with TypeScript.
-- Database: PostgreSQL using Neon.
-- ORM: Prisma version 6.
-- The team will use Git Bash for Git and folder/file commands, and VS Code for editing file contents.
-- T0 foundation files are being prepared before the first commit.
+- 2026-12-03: Created the React/Vite client foundation with Tailwind CSS v4 and React Router.
+- 2026-12-03: Added client/.env.example and Vercel SPA rewrite configuration.
+- 2026-12-03: Kept the login and registration routes as placeholders until the Auth API is ready.
 
 ## Next steps
-
-1. Finish and verify all T0 documentation and GitHub configuration files.
-2. Review the repository contents and make the initial T0 commit.
-3. Push the initial commit to GitHub and configure branch protection.
+1. Open the T2 Pull Request and request review from Person A.
+2. Wait for Person A's approval and successful CI checks before the Maintainer merges.
+3. Begin T4 (Auth UI) when the Auth API is ready.
