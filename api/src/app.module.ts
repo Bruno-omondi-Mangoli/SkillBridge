@@ -1,4 +1,3 @@
-
 import { Module } from "@nestjs/common";
 import { CategoriesModule } from "./categories/categories.module.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
@@ -6,6 +5,7 @@ import { AuthModule } from "./auth/auth.module.js";
 import { UsersModule } from "./users/users.module.js";
 import { ListingsModule } from "./listings/listings.module.js";
 import { ProvidersModule } from "./providers/providers.module.js";
+import { RequestsModule } from "./requests/requests.module.js";
 
 @Module({
   imports: [
@@ -15,6 +15,7 @@ import { ProvidersModule } from "./providers/providers.module.js";
     UsersModule,
     ListingsModule,
     ProvidersModule,
+    RequestsModule,
   ],
 })
 export class AppModule {}
