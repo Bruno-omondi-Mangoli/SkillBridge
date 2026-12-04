@@ -15,6 +15,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check-client:
+    name: Check client availability
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.check.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for client project and lock file
+        id: check
+        shell: bash
+        run: |
+          if [ -f client/package.json ] && [ -f client/package-lock.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
   api:
     name: API checks
     runs-on: ubuntu-latest
@@ -42,6 +60,8 @@ jobs:
 
   client:
     name: Client checks
+    needs: check-client
+    if: needs.check-client.outputs.exists == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
