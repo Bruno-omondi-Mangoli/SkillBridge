@@ -1,5 +1,7 @@
 
 import { Link, Route, Routes } from 'react-router-dom'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 
 function Navbar() {
   return (
@@ -104,36 +106,6 @@ function HomePage() {
           </article>
         </div>
       </section>
-    </main>
-  )
-}
-
-function LoginPage() {
-  return (
-    <main className="mx-auto max-w-md px-6 py-20 text-center">
-      <h1 className="mb-4 text-3xl font-bold text-gray-900">Welcome back</h1>
-      <p className="text-gray-600">
-        The login form will be added in Task T4.
-      </p>
-      <Link to="/" className="mt-6 inline-block font-semibold text-blue-700">
-        Back to home
-      </Link>
-    </main>
-  )
-}
-
-function RegisterPage() {
-  return (
-    <main className="mx-auto max-w-md px-6 py-20 text-center">
-      <h1 className="mb-4 text-3xl font-bold text-gray-900">
-        Join SkillBridge
-      </h1>
-      <p className="text-gray-600">
-        The registration form will be added in Task T4.
-      </p>
-      <Link to="/" className="mt-6 inline-block font-semibold text-blue-700">
-        Back to home
-      </Link>
     </main>
   )
 }
