@@ -3,6 +3,9 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ListingsPage from './pages/ListingsPage'
 import ListingDetailPage from './pages/ListingDetailPage'
+import PublicProviderProfilePage from './pages/PublicProviderProfilePage'
+import ProtectedRoute from './components/ProtectedRoute'
+import ProviderProfilePage from './pages/ProviderProfilePage'
 
 function Navbar() {
   return (
@@ -52,6 +55,10 @@ function App() {
       <Routes>
         <Route path="/" element={<ListingsPage />} />
         <Route path="/listings/:id" element={<ListingDetailPage />} />
+        <Route path="/providers/:id" element={<PublicProviderProfilePage />} />
+        <Route element={<ProtectedRoute allowedRoles={["PROVIDER"]} />}>
+          <Route path="/provider/profile" element={<ProviderProfilePage />} />
+        </Route>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
