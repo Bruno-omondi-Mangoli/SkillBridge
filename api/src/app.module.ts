@@ -7,6 +7,7 @@ import { ListingsModule } from "./listings/listings.module.js";
 import { ProvidersModule } from "./providers/providers.module.js";
 import { RequestsModule } from "./requests/requests.module.js";
 import { ReviewsModule } from "./reviews/reviews.module.js";
+import { MatchingModule } from "./matching/matching.module.js";
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ReviewsModule } from "./reviews/reviews.module.js";
     ProvidersModule,
     RequestsModule,
     ReviewsModule,
+    MatchingModule,
   ],
 })
 export class AppModule {}
