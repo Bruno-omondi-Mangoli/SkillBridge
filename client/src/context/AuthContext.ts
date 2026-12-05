@@ -3,7 +3,7 @@ import { createContext } from "react";
 export type UserRole = "CUSTOMER" | "PROVIDER" | "ADMIN";
 
 export interface AuthUser {
-  id: string;
+  id: number;
   name: string;
   email: string;
   role: UserRole;
