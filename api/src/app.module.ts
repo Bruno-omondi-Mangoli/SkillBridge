@@ -8,6 +8,7 @@ import { ProvidersModule } from "./providers/providers.module.js";
 import { RequestsModule } from "./requests/requests.module.js";
 import { ReviewsModule } from "./reviews/reviews.module.js";
 import { MatchingModule } from "./matching/matching.module.js";
+import { AdminModule } from "./admin/admin.module.js";
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { MatchingModule } from "./matching/matching.module.js";
     RequestsModule,
     ReviewsModule,
     MatchingModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
