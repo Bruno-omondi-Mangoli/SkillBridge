@@ -1,7 +1,8 @@
-
 import { Link, Route, Routes } from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import ListingsPage from './pages/ListingsPage'
+import ListingDetailPage from './pages/ListingDetailPage'
 
 function Navbar() {
   return (
@@ -30,86 +31,6 @@ function Navbar() {
   )
 }
 
-function HomePage() {
-  return (
-    <main>
-      <section className="bg-blue-50 px-6 py-20">
-        <div className="mx-auto max-w-6xl text-center">
-          <p className="mb-4 font-semibold text-blue-700">
-            Skills create opportunities
-          </p>
-
-          <h1 className="mb-6 text-4xl font-bold text-gray-900 md:text-6xl">
-            Your skills can build your future.
-          </h1>
-
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-600">
-            SkillBridge connects talented young people with customers who
-            need their practical skills and services in their communities.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/register"
-              className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
-            >
-              Join SkillBridge
-            </Link>
-
-            <Link
-              to="/login"
-              className="rounded-lg border border-blue-700 px-6 py-3 font-semibold text-blue-700 hover:bg-blue-100"
-            >
-              Sign in
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">
-          What can you do with SkillBridge?
-        </h2>
-
-        <p className="mx-auto mb-10 max-w-2xl text-center text-gray-600">
-          Whether you have a skill to offer or need help with a task,
-          SkillBridge helps bring your community together.
-        </p>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="rounded-xl border border-gray-200 p-6">
-            <h3 className="mb-3 text-xl font-semibold text-gray-900">
-              Showcase your skills
-            </h3>
-            <p className="text-gray-600">
-              Create a profile and let people discover the services you offer.
-            </p>
-          </article>
-
-          <article className="rounded-xl border border-gray-200 p-6">
-            <h3 className="mb-3 text-xl font-semibold text-gray-900">
-              Find local services
-            </h3>
-            <p className="text-gray-600">
-              Search for practical skills and services available in your area.
-            </p>
-          </article>
-
-          <article className="rounded-xl border border-gray-200 p-6">
-            <h3 className="mb-3 text-xl font-semibold text-gray-900">
-              Build opportunities
-            </h3>
-            <p className="text-gray-600">
-              Connect with people, request services and build trusted working
-              relationships.
-            </p>
-          </article>
-        </div>
-      </section>
-    </main>
-  )
-}
-
 function NotFoundPage() {
   return (
     <main className="px-6 py-20 text-center">
@@ -129,7 +50,8 @@ function App() {
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<ListingsPage />} />
+        <Route path="/listings/:id" element={<ListingDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
