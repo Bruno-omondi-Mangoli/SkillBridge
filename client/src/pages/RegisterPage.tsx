@@ -1,16 +1,30 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
 
 function RegisterPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<'CUSTOMER' | 'PROVIDER'>('CUSTOMER')
-  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const { register } = useAuth()
+  const navigate = useNavigate()
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setMessage('Registration will be connected to the SkillBridge API soon.')
+    setError('')
+    setIsLoading(true)
+
+    try {
+      await register(name, email, password, role)
+      navigate('/')
+    } catch {
+      setError('Registration failed. Please check your details or try another email address.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -48,6 +62,8 @@ function RegisterPage() {
               placeholder="Enter your full name"
               value={name}
               onChange={(event) => setName(event.target.value)}
+              minLength={2}
+              maxLength={80}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
             />
@@ -64,6 +80,7 @@ function RegisterPage() {
               id="email"
               name="email"
               type="email"
+              maxLength={254}
               autoComplete="email"
               placeholder="you@example.com"
               value={email}
@@ -89,6 +106,7 @@ function RegisterPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               minLength={8}
+              maxLength={72}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
             />
@@ -133,14 +151,15 @@ function RegisterPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            disabled={isLoading}
+            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Create account
+            {isLoading ? 'Creating account...' : 'Create account'}
           </button>
 
-          {message && (
-            <p role="status" className="text-center text-sm text-blue-700">
-              {message}
+          {error && (
+            <p role="alert" className="text-center text-sm text-red-600">
+              {error}
             </p>
           )}
         </form>

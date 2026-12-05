@@ -1,14 +1,29 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
 
 function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setMessage('Login will be connected to the SkillBridge API soon.')
+    setError('')
+    setIsLoading(true)
+
+    try {
+      await login(email, password)
+      navigate('/')
+    } catch {
+      setError('Login failed. Please check your email and password, then try again.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -73,14 +88,15 @@ function LoginPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            disabled={isLoading}
+            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Sign in
+            {isLoading ? 'Signing in...' : 'Sign in'}
           </button>
 
-          {message && (
-            <p role="status" className="text-center text-sm text-blue-700">
-              {message}
+          {error && (
+            <p role="alert" className="text-center text-sm text-red-600">
+              {error}
             </p>
           )}
         </form>
