@@ -17,6 +17,37 @@ function AdminPage() {
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [userSearch, setUserSearch] = useState("");
+  const [userRoleFilter, setUserRoleFilter] = useState("ALL");
+  const [userStatusFilter, setUserStatusFilter] = useState("ALL");
+
+  const totalUsers = users.length;
+
+  const totalProviders = users.filter(
+    (user) => user.role === "PROVIDER",
+  ).length;
+
+  const totalCustomers = users.filter(
+    (user) => user.role === "CUSTOMER",
+  ).length;
+
+  const totalListings = listings.length;
+
+  const filteredUsers = users.filter((user) => {
+    const search = userSearch.toLowerCase().trim();
+
+    const matchesSearch =
+      user.name.toLowerCase().includes(search) ||
+      user.email.toLowerCase().includes(search);
+
+    const matchesRole =
+      userRoleFilter === "ALL" || user.role === userRoleFilter;
+
+    const matchesStatus =
+      userStatusFilter === "ALL" || user.status === userStatusFilter;
+
+    return matchesSearch && matchesRole && matchesStatus;
+  });
 
   async function loadDashboard() {
     try {
@@ -164,19 +195,72 @@ function AdminPage() {
         </p>
       )}
 
+      <section className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Dashboard overview">
+        <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <p className="text-sm font-medium text-gray-500">Total users</p>
+          <p className="mt-2 text-3xl font-bold text-gray-900">{totalUsers}</p>
+        </article>
+        <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <p className="text-sm font-medium text-gray-500">Providers</p>
+          <p className="mt-2 text-3xl font-bold text-blue-700">{totalProviders}</p>
+        </article>
+        <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <p className="text-sm font-medium text-gray-500">Customers</p>
+          <p className="mt-2 text-3xl font-bold text-green-700">{totalCustomers}</p>
+        </article>
+        <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <p className="text-sm font-medium text-gray-500">Service listings</p>
+          <p className="mt-2 text-3xl font-bold text-purple-700">{totalListings}</p>
+        </article>
+      </section>
+
       <section className="mb-12">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold text-gray-900">
             User Management
           </h2>
           <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
-            {users.length} users
+            {filteredUsers.length} matching users
           </span>
         </div>
 
-        {users.length === 0 ? (
+        <div className="mb-5 grid gap-3 md:grid-cols-3">
+          <input
+            type="search"
+            value={userSearch}
+            onChange={(event) => setUserSearch(event.target.value)}
+            placeholder="Search by name or email"
+            aria-label="Search users by name or email"
+            className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          />
+
+          <select
+            value={userRoleFilter}
+            onChange={(event) => setUserRoleFilter(event.target.value)}
+            aria-label="Filter users by role"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          >
+            <option value="ALL">All roles</option>
+            <option value="CUSTOMER">Customers</option>
+            <option value="PROVIDER">Providers</option>
+            <option value="ADMIN">Admins</option>
+          </select>
+
+          <select
+            value={userStatusFilter}
+            onChange={(event) => setUserStatusFilter(event.target.value)}
+            aria-label="Filter users by status"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          >
+            <option value="ALL">All statuses</option>
+            <option value="ACTIVE">Active</option>
+            <option value="SUSPENDED">Suspended</option>
+          </select>
+        </div>
+
+        {filteredUsers.length === 0 ? (
           <p className="rounded-lg border border-gray-200 p-6 text-gray-600">
-            No users found.
+            No users match your search or selected filters.
           </p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-gray-200">
@@ -191,7 +275,7 @@ function AdminPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {users.map((user) => (
+                {filteredUsers.map((user) => (
                   <tr key={user.id}>
                     <td className="px-5 py-4 font-medium text-gray-900">
                       {user.name}
