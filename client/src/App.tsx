@@ -9,6 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import ProviderProfilePage from './pages/ProviderProfilePage'
 import MyRequestsPage from './pages/MyRequestsPage'
 import IncomingRequestsPage from './pages/IncomingRequestsPage'
+import MatchingPage from './pages/MatchingPage'
 import { useAuth } from './context/useAuth'
 
 function Navbar() {
@@ -27,9 +28,14 @@ function Navbar() {
           </Link>
 
           {isAuthenticated && user?.role === 'CUSTOMER' && (
-            <Link to="/my-requests" className="text-gray-700 hover:text-blue-700">
-              My Requests
-            </Link>
+            <>
+              <Link to="/matches" className="text-gray-700 hover:text-blue-700">
+                Find Skills
+              </Link>
+              <Link to="/my-requests" className="text-gray-700 hover:text-blue-700">
+                My Requests
+              </Link>
+            </>
           )}
 
           {isAuthenticated && user?.role === 'PROVIDER' && (
@@ -99,6 +105,7 @@ function App() {
         <Route path="/providers/:id" element={<PublicProviderProfilePage />} />
 
         <Route element={<ProtectedRoute allowedRoles={['CUSTOMER']} />}>
+          <Route path="/matches" element={<MatchingPage />} />
           <Route path="/my-requests" element={<MyRequestsPage />} />
         </Route>
 
