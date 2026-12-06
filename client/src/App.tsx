@@ -10,6 +10,7 @@ import ProviderProfilePage from './pages/ProviderProfilePage'
 import MyRequestsPage from './pages/MyRequestsPage'
 import IncomingRequestsPage from './pages/IncomingRequestsPage'
 import MatchingPage from './pages/MatchingPage'
+import AdminPage from './pages/AdminPage'
 import { useAuth } from './context/useAuth'
 
 function Navbar() {
@@ -47,6 +48,12 @@ function Navbar() {
                 Provider Profile
               </Link>
             </>
+          )}
+
+          {isAuthenticated && user?.role === 'ADMIN' && (
+            <Link to="/admin" className="font-semibold text-blue-700 hover:text-blue-800">
+              Admin Dashboard
+            </Link>
           )}
 
           {isAuthenticated ? (
@@ -112,6 +119,10 @@ function App() {
         <Route element={<ProtectedRoute allowedRoles={['PROVIDER']} />}>
           <Route path="/provider/profile" element={<ProviderProfilePage />} />
           <Route path="/provider/requests" element={<IncomingRequestsPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
+          <Route path="/admin" element={<AdminPage />} />
         </Route>
 
         <Route path="/login" element={<LoginPage />} />
