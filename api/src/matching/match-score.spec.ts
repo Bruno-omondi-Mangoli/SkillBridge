@@ -57,6 +57,17 @@ describe("calculateMatchScore", () => {
     expect(result.location).toBe(20);
   });
 
+  it("gives a partial location score for a broader service-area match", () => {
+    const result = calculateMatchScore({
+      ...baseInput,
+      requestedLocation: "Nakuru",
+      providerLocation: "Mombasa",
+      serviceAreas: ["Nakuru County"],
+    });
+
+    expect(result.location).toBe(20);
+  });
+
   it("gives no location points when locations do not match", () => {
     const result = calculateMatchScore({
       ...baseInput,
