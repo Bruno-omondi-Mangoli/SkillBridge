@@ -75,7 +75,7 @@ async function main() {
 
   if (!seedPassword || seedPassword.length < 12) {
     throw new Error(
-      "SEED_ADMIN_PASSWORD must be set in api/.env and contain at least 12 characters.",
+      "SEED_ADMIN_PASSWORD must be set and contain at least 12 characters.",
     );
   }
 
@@ -108,15 +108,15 @@ async function main() {
   console.log("Creating admin account...");
 
   await prisma.user.upsert({
-    where: { email: "admin@skillbridge.demo" },
+    where: { email: "testadmin@example.com" },
     update: {
-      name: "SkillBridge Admin",
+      name: "Testadmin Example",
       password: passwordHash,
       role: Role.ADMIN,
     },
     create: {
-      email: "admin@skillbridge.demo",
-      name: "SkillBridge Admin",
+      email: "testadmin@example.com",
+      name: "Testadmin Example",
       password: passwordHash,
       role: Role.ADMIN,
     },
@@ -129,7 +129,6 @@ async function main() {
       where: { email: providerData.email },
       update: {
         name: providerData.name,
-        password: passwordHash,
         role: Role.PROVIDER,
       },
       create: {
@@ -206,11 +205,11 @@ async function main() {
   }
 
   console.log("SkillBridge seed completed successfully.");
-  console.log("Admin email: admin@skillbridge.demo");
+  console.log("Admin email: testadmin@example.com");
   console.log("Provider emails:");
   console.log("  amina@skillbridge.demo");
   console.log("  kevin@skillbridge.demo");
-  console.log("All three demo accounts use your private SEED_ADMIN_PASSWORD.");
+  console.log("The demo accounts use the configured seed password when first created.");
 }
 
 main()
