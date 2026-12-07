@@ -7,6 +7,7 @@ import ListingDetailPage from './pages/ListingDetailPage'
 import PublicProviderProfilePage from './pages/PublicProviderProfilePage'
 import ProtectedRoute from './components/ProtectedRoute'
 import ProviderProfilePage from './pages/ProviderProfilePage'
+import CreateListingPage from './pages/CreateListingPage'
 import MyRequestsPage from './pages/MyRequestsPage'
 import IncomingRequestsPage from './pages/IncomingRequestsPage'
 import MatchingPage from './pages/MatchingPage'
@@ -41,9 +42,17 @@ function Navbar() {
 
           {isAuthenticated && user?.role === 'PROVIDER' && (
             <>
+              <Link
+                to="/provider/create-listing"
+                className="font-semibold text-blue-700 hover:text-blue-800"
+              >
+                Create Service
+              </Link>
+
               <Link to="/provider/requests" className="text-gray-700 hover:text-blue-700">
                 Incoming Requests
               </Link>
+
               <Link to="/provider/profile" className="text-gray-700 hover:text-blue-700">
                 Provider Profile
               </Link>
@@ -117,6 +126,7 @@ function App() {
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['PROVIDER']} />}>
+          <Route path="/provider/create-listing" element={<CreateListingPage />} />
           <Route path="/provider/profile" element={<ProviderProfilePage />} />
           <Route path="/provider/requests" element={<IncomingRequestsPage />} />
         </Route>

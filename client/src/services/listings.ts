@@ -1,3 +1,4 @@
+
 import api from './api'
 import type {
   Category,
@@ -5,6 +6,15 @@ import type {
   ListingsResponse,
   ServiceListing,
 } from '../types/listings'
+
+export interface CreateListingInput {
+  categoryId: number
+  title: string
+  description: string
+  price?: number
+  priceUnit?: string
+  location: string
+}
 
 export async function getListings(
   query: ListingsQuery = {},
@@ -26,6 +36,14 @@ export async function getListingById(
 
 export async function getCategories(): Promise<Category[]> {
   const response = await api.get<Category[]>('/categories')
+
+  return response.data
+}
+
+export async function createListing(
+  listing: CreateListingInput,
+): Promise<ServiceListing> {
+  const response = await api.post<ServiceListing>('/listings', listing)
 
   return response.data
 }
